@@ -5,15 +5,16 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
     background-color: #f4f6f9;
     color: #1e293b;
     line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-img {
-    max-width: 100%;
-    display: block;
+body.dark {
+    background-color: #0f172a;
+    color: #e2e8f0;
 }
 
 .container {
@@ -22,27 +23,34 @@ img {
     margin: 0 auto;
 }
 
-/* Шапка (Flexbox) */
 .header {
-    background-color: #ffffff;
+    background: #fff;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     position: sticky;
     top: 0;
-    z-index: 100;
+    z-index: 10;
+}
+
+body.dark .header {
+    background: #1e293b;
 }
 
 .header-inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 0;
+    padding: 14px 0;
 }
 
 .logo {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     font-weight: 800;
     color: #0f172a;
     text-decoration: none;
+}
+
+body.dark .logo {
+    color: #f8fafc;
 }
 
 .logo span {
@@ -51,82 +59,101 @@ img {
 
 .nav {
     display: flex;
-    gap: 24px;
+    align-items: center;
+    gap: 20px;
 }
 
 .nav a {
     text-decoration: none;
-    color: #334155;
+    color: inherit;
     font-weight: 500;
-    transition: color 0.2s;
 }
 
-.nav a:hover {
+.theme-btn {
+    border: 1px solid #2563eb;
+    background: transparent;
     color: #2563eb;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
 }
 
-/* Головний банер */
 .hero {
     background: linear-gradient(135deg, #1e3a8a, #2563eb);
-    color: #ffffff;
+    color: #fff;
     text-align: center;
-    padding: 64px 0;
+    padding: 48px 0;
 }
 
 .hero h1 {
-    font-size: 2.4rem;
-    margin-bottom: 12px;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
 }
 
-.hero p {
-    font-size: 1.1rem;
+.counter {
+    margin-top: 12px;
+    font-size: 1rem;
     color: #dbeafe;
-    max-width: 600px;
-    margin: 0 auto;
 }
 
-/* Секції та сітка карток (CSS Grid) */
+.form-section {
+    margin-top: 32px;
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+body.dark .form-section {
+    background: #1e293b;
+}
+
+.wish-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.wish-form input {
+    flex: 1 1 200px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
 .section {
-    padding: 48px 0 16px;
+    padding: 36px 0;
 }
 
 .section-title {
-    font-size: 1.75rem;
-    margin-bottom: 24px;
-    color: #0f172a;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
     text-align: center;
 }
 
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 20px;
 }
 
-/* Картка товару (Flexbox для вирівнювання контенту) */
 .card {
-    background-color: #ffffff;
+    background: #fff;
     border-radius: 12px;
-    overflow: hidden;
+    padding: 20px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     display: flex;
     flex-direction: column;
-    transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-}
-
-.card img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
+body.dark .card {
+    background: #1e293b;
 }
 
 .card-content {
-    padding: 20px;
     display: flex;
     flex-direction: column;
     flex: 1;
@@ -136,25 +163,22 @@ img {
     align-self: flex-start;
     font-size: 0.75rem;
     font-weight: 700;
-    text-transform: uppercase;
     color: #2563eb;
-    background-color: #eff6ff;
-    padding: 4px 10px;
+    background: #eff6ff;
+    padding: 3px 10px;
     border-radius: 20px;
     margin-bottom: 10px;
 }
 
-.card h3 {
-    font-size: 1.2rem;
-    margin-bottom: 8px;
-    color: #0f172a;
-}
-
 .desc {
     font-size: 0.95rem;
-    color: #475569;
-    margin-bottom: 20px;
+    color: #64748b;
+    margin: 8px 0 18px;
     flex: 1;
+}
+
+body.dark .desc {
+    color: #cbd5e1;
 }
 
 .card-footer {
@@ -166,63 +190,55 @@ img {
 }
 
 .price {
-    font-size: 1.15rem;
     font-weight: 700;
-    color: #0f172a;
+    font-size: 1.1rem;
+}
+
+.btn,
+.btn-like {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 .btn {
-    text-decoration: none;
-    background-color: #2563eb;
-    color: #ffffff;
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: background-color 0.2s;
+    background: #2563eb;
+    color: #fff;
 }
 
-.btn:hover {
-    background-color: #1d4ed8;
+.btn-like {
+    background: #f1f5f9;
+    color: #0f172a;
 }
 
-/* Підвал */
+.btn-like.liked {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
 .footer {
-    margin-top: 56px;
-    background-color: #0f172a;
+    margin-top: 40px;
+    background: #0f172a;
     color: #cbd5e1;
     text-align: center;
-    padding: 24px 0;
-    font-size: 0.95rem;
+    padding: 20px 0;
 }
 
-/* Адаптивність для планшетів (до 900px) */
 @media (max-width: 900px) {
     .cards-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* Адаптивність для смартфонів (до 600px) */
 @media (max-width: 600px) {
-    .header-inner {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .nav {
-        gap: 16px;
-    }
-
-    .hero {
-        padding: 40px 0;
-    }
-
-    .hero h1 {
-        font-size: 1.8rem;
-    }
-
     .cards-grid {
         grid-template-columns: 1fr;
+    }
+
+    .header-inner {
+        flex-direction: column;
+        gap: 10px;
     }
 }
