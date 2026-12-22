@@ -1,3 +1,5 @@
+### 2. Файл `style.css`
+```css
 * {
     box-sizing: border-box;
     margin: 0;
@@ -242,3 +244,4 @@ body.dark .desc {
         gap: 10px;
     }
 }
+```[cite: 7]
