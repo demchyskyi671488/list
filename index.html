@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Особистий список бажань — Wishlist</title>
+    <title>Особистий список бажань — Wishlist (JS)</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,8 +12,8 @@
             <a href="#" class="logo">My<span>Wishlist</span></a>
             <nav class="nav">
                 <a href="#tech">Техніка</a>
-                <a href="#accessories">Аксесуари</a>
-                <a href="#contacts">Контакти</a>
+                <a href="#add-wish">Додати бажання</a>
+                <button id="theme-toggle" class="theme-btn" type="button">Темна тема</button>
             </nav>
         </div>
     </header>
@@ -21,93 +21,58 @@
     <section class="hero">
         <div class="container">
             <h1>Мій список бажань</h1>
-            <p>Добірка корисних гаджетів, аксесуарів та речей, які планую придбати у 2026 році.</p>
+            <p>Інтерактивний Wishlist на HTML, CSS та JavaScript: додавайте товари, фільтруйте та змінюйте тему.</p>
+            <p class="counter">Всього товарів у списку: <strong id="wish-count">3</strong></p>
         </div>
     </section>
 
     <main class="container">
+        <section id="add-wish" class="form-section">
+            <h2>Додати нове бажання</h2>
+            <form id="wish-form" class="wish-form">
+                <input type="text" id="wish-title" placeholder="Назва товару" required>
+                <input type="text" id="wish-tag" placeholder="Категорія (напр. Гаджети)" required>
+                <input type="number" id="wish-price" placeholder="Ціна (грн)" min="1" required>
+                <input type="url" id="wish-link" placeholder="Посилання на магазин (необов'язково)">
+                <button type="submit" class="btn">Додати в список</button>
+            </form>
+        </section>
+
         <section id="tech" class="section">
-            <h2 class="section-title">Техніка та гаджети</h2>
-            <div class="cards-grid">
+            <h2 class="section-title">Мої бажання</h2>
+            <div id="cards-grid" class="cards-grid">
                 <article class="card">
-                    <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80" alt="Механічна клавіатура">
                     <div class="card-content">
                         <span class="tag">Периферія</span>
                         <h3>Механічна клавіатура</h3>
-                        <p class="desc">Компактна бездротова клавіатура з підсвіткою та тихими перемикачами для кодування.</p>
+                        <p class="desc">Компактна бездротова клавіатура з підсвіткою для кодування.</p>
                         <div class="card-footer">
                             <span class="price">3 200 грн</span>
-                            <a href="https://rozetka.com.ua/" target="_blank" class="btn">У магазин</a>
+                            <button class="btn-like" type="button">♡ Хочу</button>
                         </div>
                     </div>
                 </article>
 
                 <article class="card">
-                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" alt="Бездротові навушники">
                     <div class="card-content">
                         <span class="tag">Аудіо</span>
                         <h3>Бездротові навушники</h3>
-                        <p class="desc">Повнорозмірні навушники з активним шумозаглушенням і хорошою автономністю.</p>
+                        <p class="desc">Повнорозмірні навушники з активним шумозаглушенням.</p>
                         <div class="card-footer">
                             <span class="price">4 500 грн</span>
-                            <a href="https://comfy.ua/" target="_blank" class="btn">У магазин</a>
+                            <button class="btn-like" type="button">♡ Хочу</button>
                         </div>
                     </div>
                 </article>
 
                 <article class="card">
-                    <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80" alt="Ігровий монітор">
                     <div class="card-content">
                         <span class="tag">Монітори</span>
                         <h3>Монітор 27" IPS 144Hz</h3>
-                        <p class="desc">Чіткий дисплей із високою частотою оновлення для комфортного навчання та ігор.</p>
+                        <p class="desc">Чіткий дисплей із високою частотою оновлення для навчання та ігор.</p>
                         <div class="card-footer">
                             <span class="price">8 900 грн</span>
-                            <a href="https://foxtrot.com.ua/" target="_blank" class="btn">У магазин</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section id="accessories" class="section">
-            <h2 class="section-title">Аксесуари та інше</h2>
-            <div class="cards-grid">
-                <article class="card">
-                    <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80" alt="Міський рюкзак">
-                    <div class="card-content">
-                        <span class="tag">Подорожі</span>
-                        <h3>Міський рюкзак 25L</h3>
-                        <p class="desc">Водонепроникний рюкзак з окремим відділенням для ноутбука 15.6".</p>
-                        <div class="card-footer">
-                            <span class="price">1 850 грн</span>
-                            <a href="https://rozetka.com.ua/" target="_blank" class="btn">У магазин</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="card">
-                    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=800&q=80" alt="Книга з програмування">
-                    <div class="card-content">
-                        <span class="tag">Книги</span>
-                        <h3>Книга «Чистий код»</h3>
-                        <p class="desc">Класичний посібник із написання зрозумілого та якісного програмного коду.</p>
-                        <div class="card-footer">
-                            <span class="price">650 грн</span>
-                            <a href="https://yakaboo.ua/" target="_blank" class="btn">У магазин</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="card">
-                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" alt="Смарт-годинник">
-                    <div class="card-content">
-                        <span class="tag">Гаджети</span>
-                        <h3>Смарт-годинник</h3>
-                        <p class="desc">Стильний годинник із відстеженням активності, сну та сповіщень зі смартфона.</p>
-                        <div class="card-footer">
-                            <span class="price">5 400 грн</span>
-                            <a href="https://allo.ua/" target="_blank" class="btn">У магазин</a>
+                            <button class="btn-like" type="button">♡ Хочу</button>
                         </div>
                     </div>
                 </article>
@@ -115,10 +80,12 @@
         </section>
     </main>
 
-    <footer id="contacts" class="footer">
+    <footer class="footer">
         <div class="container">
-            <p>© 2026 MyWishlist • Практична робота №7, група 21-ІСТ</p>
+            <p>© 2026 MyWishlist • Практична робота №8 (JavaScript), група 21-ІСТ</p>
         </div>
     </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
